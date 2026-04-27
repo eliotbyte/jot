@@ -16,14 +16,22 @@ node bin/jot.js <command> ...
 
 ## Storage
 
-All state lives in `.tasks.json` in the current working directory. Auto-created on `init` (other commands operate on an in-memory default if the file is missing, and only persist on mutation).
+All state lives in `.tasks.json` in the current working directory. The file is auto-created on **any** command if missing — `status`, `ls`, `next`, `show`, `init`, etc. all guarantee the file exists by the time they return.
+
+## Tests
+
+```
+node --test
+```
+
+Uses the built-in Node test runner. Zero external dependencies.
 
 ## Commands
 
 | Command | Description |
 |---|---|
-| `jot status` | Print whether store is initialized and task count. |
-| `jot init` | Create `.tasks.json` if missing. |
+| `jot status` | Print store status and task count. Always reports `initialized: true` (file is auto-created). |
+| `jot init` | Explicitly create `.tasks.json` if missing. Idempotent. |
 | `jot add "<title>"` | Create a task. Prints `created: <id>`. |
 | `jot ls [status] [tags...]` | List tasks. Default status `in_progress`. AND across tags. |
 | `jot next [status] [tags...]` | First matching task by id. Default status `todo`. |

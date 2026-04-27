@@ -22,7 +22,7 @@ function fileExists() {
 }
 
 function load() {
-  if (!fileExists()) return defaultStore();
+  if (!fileExists()) save(defaultStore());
   const raw = fs.readFileSync(FILE, 'utf8');
   const data = JSON.parse(raw);
   if (!data.tasks) data.tasks = [];
@@ -99,16 +99,13 @@ function requireArg(args, idx, label) {
 }
 
 function cmdStatus(args) {
-  const initialized = fileExists();
-  out(`initialized: ${initialized}`);
-  if (initialized) {
-    const data = load();
-    out(`tasks: ${data.tasks.length}`);
-  }
+  const data = load();
+  out('initialized: true');
+  out(`tasks: ${data.tasks.length}`);
 }
 
 function cmdInit(args) {
-  if (!fileExists()) save(defaultStore());
+  load();
   out('initialized');
 }
 
