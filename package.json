@@ -1,0 +1,16 @@
+{
+  "name": "jot",
+  "version": "0.1.0",
+  "description": "Minimal AI-friendly CLI task manager.",
+  "type": "commonjs",
+  "bin": {
+    "jot": "./bin/jot.js"
+  },
+  "engines": {
+    "node": ">=14"
+  },
+  "files": [
+    "bin/"
+  ],
+  "license": "MIT"
+}
